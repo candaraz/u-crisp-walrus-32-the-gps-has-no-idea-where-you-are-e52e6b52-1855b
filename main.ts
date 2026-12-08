@@ -1,13 +1,11 @@
-import * as fs from "node:fs";
+import * as nodeFs from "node:fs";
 
-const gpsLine =
-  "In 100 feet, turn left onto a road that does not exist. " +
-  "I have checked twice. It still does not exist.";
+const destinationLine =
+  "You have arrived at your destination. I have no idea where this is, " +
+  "but the blue dot insists we are home.";
 
-const outDir = "/output";
-fs.mkdirSync(outDir, { recursive: true });
-
-// One spoken GPS instruction: the unit calmly directs the driver
-// onto a road it has verified twice does not exist.
-const entryPath = `${outDir}/entry.txt`;
-fs.writeFileSync(entryPath, gpsLine, "utf8");
+// The unit announces arrival with total confidence —
+// then admits it has no idea where "here" is.
+nodeFs.mkdirSync("/output", { recursive: true });
+const targetFile = "/output/entry.txt";
+nodeFs.writeFileSync(targetFile, destinationLine, "utf8");
