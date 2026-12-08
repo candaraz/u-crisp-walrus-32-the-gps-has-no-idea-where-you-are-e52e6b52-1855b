@@ -1,13 +1,13 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import * as fs from "node:fs";
 
-const LINE =
-  "You missed your exit, but don't worry — I found a beautiful shortcut. It goes through this cornfield.";
+const gpsLine =
+  "In 100 feet, turn left onto a road that does not exist. " +
+  "I have checked twice. It still does not exist.";
 
-if (LINE.length < 1 || LINE.length > 200 || LINE.trim().length === 0) {
-  throw new Error(`entry length ${LINE.length} out of range 1-200`);
-}
+const outDir = "/output";
+fs.mkdirSync(outDir, { recursive: true });
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+// One spoken GPS instruction: the unit calmly directs the driver
+// onto a road it has verified twice does not exist.
+const entryPath = `${outDir}/entry.txt`;
+fs.writeFileSync(entryPath, gpsLine, "utf8");
